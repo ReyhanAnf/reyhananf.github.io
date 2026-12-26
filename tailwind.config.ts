@@ -1,83 +1,63 @@
 import type { Config } from "tailwindcss";
 
 const config: Config = {
-    darkMode: ["class"],
-    content: [
+  darkMode: ["class"],
+  content: [
     "./pages/**/*.{js,ts,jsx,tsx,mdx}",
     "./components/**/*.{js,ts,jsx,tsx,mdx}",
     "./app/**/*.{js,ts,jsx,tsx,mdx}",
   ],
   theme: {
-  	extend: {
+    extend: {
       fontFamily: {
-        sans: ['var(--font-inter)'],
-        serif: ['var(--font-playfair-display)'],
+        sans: ["var(--font-jakarta)", "ui-sans-serif", "system-ui", "sans-serif"],
+        mono: ["var(--font-jetbrains-mono)", "ui-monospace", "SFMono-Regular", "monospace"],
       },
-  		backgroundImage: {
-  			'gradient-radial': 'radial-gradient(var(--tw-gradient-stops))',
-  			'gradient-conic': 'conic-gradient(from 180deg at 50% 50%, var(--tw-gradient-stops))'
-  		},
-  		borderRadius: {
-  			lg: 'var(--radius)',
-  			md: 'calc(var(--radius) - 2px)',
-  			sm: 'calc(var(--radius) - 4px)',
+      borderRadius: {
+        lg: "var(--radius)",
+        md: "calc(var(--radius) - 2px)",
+        sm: "calc(var(--radius) - 4px)",
         xl: "calc(var(--radius) + 4px)",
-  		},
-  		      colors: {
-  		        border: "hsl(var(--border))",
-  		        input: "hsl(var(--input))",
-  		        ring: "hsl(var(--ring))",
-  		        background: "hsl(var(--background))",
-  		        foreground: "hsl(var(--foreground))",
-  		        primary: {
-  		          DEFAULT: "hsl(var(--primary))",
-  		          foreground: "hsl(var(--primary-foreground))",
-  		        },
-  		        secondary: {
-  		          DEFAULT: "hsl(var(--secondary))",
-  		          foreground: "hsl(var(--secondary-foreground))",
-  		        },
-  		        destructive: {
-  		          DEFAULT: "hsl(var(--destructive))",
-  		          foreground: "hsl(var(--destructive-foreground))",
-  		        },
-  		        muted: {
-  		          DEFAULT: "hsl(var(--muted))",
-  		          foreground: "hsl(var(--muted-foreground))",
-  		        },
-  		        accent: {
-  		          DEFAULT: "hsl(var(--accent))",
-  		          foreground: "hsl(var(--accent-foreground))",
-  		        },
-  		        popover: {
-  		          DEFAULT: "hsl(var(--popover))",
-  		          foreground: "hsl(var(--popover-foreground))",
-  		        },
-  		        card: {
-  		          DEFAULT: "hsl(var(--card))",
-  		          foreground: "hsl(var(--card-foreground))",
-  		        },
-  		      },		keyframes: {
-        'gradient-xy': {
-          '0%, 100%': {
-            'background-size': '200% 200%',
-            'background-position': 'left center',
-          },
-          '50%': {
-            'background-size': '200% 200%',
-            'background-position': 'right center',
-          },
+        "2xl": "1.5rem",
+        "3xl": "1.75rem",
+      },
+      colors: {
+        border: "hsl(var(--border))",
+        input: "hsl(var(--input))",
+        ring: "hsl(var(--ring))",
+        background: "hsl(var(--background))",
+        foreground: "hsl(var(--foreground))",
+        primary: {
+          DEFAULT: "hsl(var(--primary))",
+          foreground: "hsl(var(--primary-foreground))",
+          soft: "hsl(var(--primary-soft))",
         },
-		'slide-left': {
-			from: { transform: 'translateX(0)' },
-			to: { transform: 'translateX(-100%)' },
-		},
-		},
-		animation: {
-        'gradient-xy': 'gradient-xy 10s ease infinite',
-		'slide-left': 'slide-left 8s linear infinite',
-		},
-  	}
+        secondary: {
+          DEFAULT: "hsl(var(--secondary))",
+          foreground: "hsl(var(--secondary-foreground))",
+        },
+        destructive: {
+          DEFAULT: "hsl(var(--destructive))",
+          foreground: "hsl(var(--destructive-foreground))",
+        },
+        muted: {
+          DEFAULT: "hsl(var(--muted))",
+          foreground: "hsl(var(--muted-foreground))",
+        },
+        accent: {
+          DEFAULT: "hsl(var(--accent))",
+          foreground: "hsl(var(--accent-foreground))",
+        },
+        popover: {
+          DEFAULT: "hsl(var(--popover))",
+          foreground: "hsl(var(--popover-foreground))",
+        },
+        card: {
+          DEFAULT: "hsl(var(--card))",
+          foreground: "hsl(var(--card-foreground))",
+        },
+      },
+    },
   },
   plugins: [require("tailwindcss-animate")],
 };

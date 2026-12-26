@@ -166,15 +166,6 @@ export const SOFTWARE = {
 
 export const PROJECT = [
     {
-        title: "EduTrack",
-        description : "A collaborative study platform with AI-powered quizzes, flashcards, and note summaries. Built to make learning together easier.",
-        image: "/project/edutrack.png",
-        tech: [TECH.laravel, TECH.reactjs, TECH.tailwind, TECH.mysql],
-        category: "fullstack",
-        source: "#",
-        link: "https://edutrack.enjoydewata.com"
-    },
-    {
         title: "Talents Mapping",
         description : "A multi-tenant platform for learning and talent development, with training modules, document verification, and analytics dashboards.",
         image: "/project/talentsmapping.png",
@@ -182,6 +173,33 @@ export const PROJECT = [
         category: "fullstack",
         source: "#",
         link: "https://talentsmapping.id"
+    },
+    {
+        title: "KMO Publishing",
+        description : "An AI-assisted self-publishing platform for Indonesian authors, turning raw manuscripts into print-ready books with AI editing, cover generation, automated layout, and print-on-demand ordering.",
+        image: "/project/kmo-publishing.jpg",
+        tech: [TECH.laravel, TECH.tailwind, TECH.mysql],
+        category: "fullstack",
+        source: "#",
+        link: "https://publish.kmoapp.id"
+    },
+    {
+        title: "Rima Craft",
+        description : "An online storefront and financial information system (SIMKURING) for handcrafted Nusantara woven goods from Rajapolah, featuring catalog filtering, stock status, and workshop storytelling.",
+        image: "/project/rimacraft.jpg",
+        tech: [TECH.laravel, TECH.tailwind, TECH.mysql],
+        category: "fullstack",
+        source: "#",
+        link: "https://rimacraft.com"
+    },
+    {
+        title: "EduTrack",
+        description : "A collaborative study platform with AI-powered quizzes, flashcards, and note summaries. Built to make learning together easier.",
+        image: "/project/edutrack.png",
+        tech: [TECH.laravel, TECH.reactjs, TECH.tailwind, TECH.mysql],
+        category: "fullstack",
+        source: "#",
+        link: "https://edutrack.enjoydewata.com"
     },
     {
         title: "Yasiin.id Registration System",
@@ -302,32 +320,32 @@ export const PRODUCT = [
 export const EXPERIENCE = [
     {
         title: "Fullstack Developer",
-        company: "Inovasi Alfatih Maulana – Talents Mapping",
-        date: "Jan 2025 – Present",
+        company: "PT. Pandu Potensi Indonesia (Talents Mapping)",
+        date: "Jan 2025 - Present",
         description: "Engineered and maintained a multi-tenant Learning Management System (LMS), automated PowerPoint result assessment generators, and role-based access control (RBAC) systems. Implemented background task scheduling (cron jobs) for automated notifications and electronic document verification workflows."
     },
     {
         title: "Web Developer",
         company: "Bank Sampah Berseka Tasikmalaya (Eko Berseka)",
-        date: "Sep 2025 – Oct 2025",
+        date: "Sep 2025 - Oct 2025",
         description: "Designed database architectures and developed an integrated waste inventory manager, customer transaction ledger, and real-time cash flow accounting module to optimize waste management bank operations."
     },
     {
         title: "Web Developer",
         company: "Desa Wisata Taraju",
-        date: "Aug 2025 – Sep 2025",
+        date: "Aug 2025 - Sep 2025",
         description: "Built a comprehensive tour booking and reservation system integrated with digital voucher distribution, booking scheduling, and a QR ticket scanning system to streamline visitor check-in."
     },
     {
         title: "Web Developer",
         company: "Yasiin.id",
-        date: "Jun 2025 – Jul 2025",
+        date: "Jun 2025 - Jul 2025",
         description: "Developed a rapid QR-code-based event registration platform featuring automated mass notification delivery (WhatsApp integration) via background task schedulers."
     },
     {
         title: "Freelancer Website Manager",
         company: "HM Infotech",
-        date: "Sep 2024 – Oct 2024",
+        date: "Sep 2024 - Oct 2024",
         description: "Configured Google AdSense deployments, executed site speed optimizations and core web vitals tuning, and managed client web properties remotely with SEO content strategies."
     },
 ]

@@ -6,13 +6,13 @@ import { MainNav } from "./components/pack/main-nav";
 import { Providers } from "./providers";
 
 export const metadata: Metadata = {
-  title: "Reyhan Andrea Firdaus — Software Engineer",
-  description: "Software engineer building thoughtful web applications with Laravel, React, and Next.js. Explore selected projects, experiments, and experience.",
+  title: "Reyhan Andrea Firdaus - Full Stack Web Developer",
+  description: "Full stack web developer building clear, dependable web applications. Experienced shipping projects with Laravel, Livewire, Vue, and Blade, and currently exploring Go.",
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={`${fonts.inter.variable} ${fonts.playfairDisplay.variable}`} suppressHydrationWarning>
+    <html lang="en" className={`${fonts.jakarta.variable} ${fonts.jetbrainsMono.variable}`} suppressHydrationWarning>
       <body className="relative flex min-h-screen flex-col bg-background font-sans text-foreground antialiased">
         <Providers>
           <a href="#main-content" className="skip-link">Skip to content</a>

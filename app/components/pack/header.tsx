@@ -1,36 +1,84 @@
-import { ArrowDown, ArrowUpRight } from "lucide-react";
-import { IconBrandGithub, IconBrandLinkedin } from "@tabler/icons-react";
+import { ArrowDown, ArrowUpRight, Github, Linkedin } from "lucide-react";
+
+const CORE_STACK = ["Laravel", "Livewire", "Vue", "Blade", "Go"];
 
 export default function Header() {
   return (
-    <div id="home" className="pb-12 pt-16 sm:pb-16 sm:pt-24 lg:pt-28">
-      <div className="mb-8 flex items-center gap-2.5 sm:mb-10">
-        <span className="h-1.5 w-1.5 rounded-full bg-primary" aria-hidden="true" />
-        <p className="eyebrow">Software engineer · Indonesia</p>
-      </div>
-      <div className="grid gap-8 lg:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)] lg:items-start lg:gap-20">
-        <h1 className="min-w-0 [overflow-wrap:anywhere] text-[clamp(2.25rem,10.8vw,2.75rem)] font-semibold leading-[1.04] tracking-[-0.065em] sm:text-6xl lg:text-[clamp(3.75rem,6.2vw,5rem)]">
-          Reyhan Andrea<br />Firdaus<span className="text-primary">.</span>
-        </h1>
-        <div className="min-w-0 lg:pb-1">
-          <h2 className="mb-4 text-xl font-medium leading-snug tracking-tight sm:text-2xl [overflow-wrap:anywhere]">Thoughtful code.<br />Useful experiences.</h2>
-          <p className="max-w-md text-sm leading-7 text-muted-foreground sm:text-[15px]">
-            I build web applications that make everyday work simpler. From a clean interface to the systems behind it, I care about making things work well.
-          </p>
-          <div className="mt-7 flex flex-wrap items-center gap-5">
-            <a href="#projects" className="action-button whitespace-nowrap bg-foreground text-background hover:bg-primary hover:text-primary-foreground">Explore my work <ArrowDown size={15} aria-hidden="true" /></a>
-            <a href="mailto:andreafirdausr@gmail.com" className="inline-flex min-h-11 items-center gap-1.5 whitespace-nowrap text-[13px] font-medium transition-colors hover:text-primary">Get in touch <ArrowUpRight size={15} aria-hidden="true" /></a>
+    <div id="home" className="atmospheric-hero-canvas overflow-x-clip">
+      <div className="hero-hairline-grid pointer-events-none absolute inset-0" aria-hidden="true" />
+
+      <div className="page-shell relative pb-14 pt-28 sm:pb-20 sm:pt-36 lg:pb-24 lg:pt-40">
+        <div className="grid gap-10 lg:grid-cols-[minmax(0,1.28fr)_minmax(0,0.82fr)] lg:items-end lg:gap-16">
+          <div className="min-w-0">
+            <h1 className="min-w-0 text-[clamp(2.5rem,7.6vw,5.25rem)] font-semibold leading-[1.03] tracking-[-0.048em] text-foreground [overflow-wrap:anywhere]">
+              Reyhan Andrea
+              <span className="block text-display-muted">Firdaus.</span>
+            </h1>
+            <p className="mt-5 font-mono text-xs font-medium tracking-[0.04em] text-muted-foreground">
+              Full Stack Web Developer · Indonesia
+            </p>
+            <p className="mt-3 max-w-[34ch] text-xl font-medium leading-[1.3] tracking-[-0.025em] text-foreground sm:text-2xl">
+              Reliable web applications.{" "}
+              <span className="text-display-muted">Clear from UI to backend.</span>
+            </p>
+          </div>
+
+          <div className="min-w-0 lg:pb-1">
+            <p className="max-w-[44ch] text-[15px] leading-7 text-muted-foreground">
+              Full stack web developer shipping real products with Laravel, Livewire, Vue, and Blade, while actively exploring Go for backend engineering.
+            </p>
+            <div className="mt-7 flex flex-wrap items-center gap-3">
+              <a href="#projects" className="action-pill-primary">
+                Explore work
+                <ArrowDown size={15} aria-hidden="true" />
+              </a>
+              <a href="mailto:andreafirdausr@gmail.com" className="action-pill-secondary">
+                Get in touch
+                <ArrowUpRight size={15} aria-hidden="true" />
+              </a>
+            </div>
           </div>
         </div>
-      </div>
-      <div className="mt-14 flex flex-col justify-between gap-5 border-t border-border pt-6 sm:mt-20 sm:flex-row sm:items-center">
-        <div className="flex flex-wrap items-center gap-x-5 gap-y-3 text-xs">
-          <span className="text-muted-foreground">Working with</span>
-          <span className="font-medium">Laravel</span><span className="font-medium">React</span><span className="font-medium">Next.js</span>
-        </div>
-        <div className="flex items-center gap-5 text-xs font-medium">
-          <a href="https://github.com/reyhananf" target="_blank" rel="noopener noreferrer" className="inline-flex min-h-8 items-center gap-1.5 text-muted-foreground transition-colors hover:text-foreground"><IconBrandGithub size={15} aria-hidden="true" /> GitHub <ArrowUpRight size={12} aria-hidden="true" /><span className="sr-only"> (opens in new tab)</span></a>
-          <a href="https://linkedin.com/in/reyhananf" target="_blank" rel="noopener noreferrer" className="inline-flex min-h-8 items-center gap-1.5 text-muted-foreground transition-colors hover:text-foreground"><IconBrandLinkedin size={15} aria-hidden="true" /> LinkedIn <ArrowUpRight size={12} aria-hidden="true" /><span className="sr-only"> (opens in new tab)</span></a>
+
+        <div className="mt-12 flex flex-col justify-between gap-5 border-t border-border/80 pt-6 sm:mt-16 sm:flex-row sm:items-center">
+          <div className="flex flex-wrap items-center gap-x-2.5 gap-y-2">
+            <span className="mr-1.5 font-mono text-[11px] uppercase tracking-[0.08em] text-muted-foreground">
+              Working with
+            </span>
+            {CORE_STACK.map((item) => (
+              <span
+                key={item}
+                className="rounded-full border border-border/80 bg-card/85 px-3 py-1 text-xs font-medium text-foreground"
+              >
+                {item}
+              </span>
+            ))}
+          </div>
+
+          <div className="flex flex-wrap items-center gap-4 text-xs font-medium">
+            <a
+              href="https://github.com/reyhananf"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex min-h-9 items-center gap-1.5 whitespace-nowrap rounded-full px-2 text-muted-foreground transition-colors hover:text-foreground"
+            >
+              <Github size={15} aria-hidden="true" />
+              <span>GitHub</span>
+              <ArrowUpRight size={12} aria-hidden="true" />
+              <span className="sr-only"> (opens in new tab)</span>
+            </a>
+            <a
+              href="https://linkedin.com/in/reyhananf"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex min-h-9 items-center gap-1.5 whitespace-nowrap rounded-full px-2 text-muted-foreground transition-colors hover:text-foreground"
+            >
+              <Linkedin size={15} aria-hidden="true" />
+              <span>LinkedIn</span>
+              <ArrowUpRight size={12} aria-hidden="true" />
+              <span className="sr-only"> (opens in new tab)</span>
+            </a>
+          </div>
         </div>
       </div>
     </div>
