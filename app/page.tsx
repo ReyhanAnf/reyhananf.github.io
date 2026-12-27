@@ -4,7 +4,7 @@ import Experience from "./components/pack/experience";
 import Header from "./components/pack/header";
 import Project from "./components/pack/project";
 import Experiment from "./components/pack/experiment";
-import { getPortfolioProjects, getPlaygroundItems } from "@/lib/content";
+import { getPortfolioProjects, getPlaygroundItems, getSiteProfile } from "@/lib/content";
 
 function SectionHeading({
   number,
@@ -49,13 +49,16 @@ function SectionHeading({
 }
 
 export default function Home() {
-  const projectsCount = getPortfolioProjects().length;
-  const experimentsCount = getPlaygroundItems().length;
+  const profile = getSiteProfile();
+  const projects = getPortfolioProjects();
+  const experiments = getPlaygroundItems();
+  const projectsCount = projects.length;
+  const experimentsCount = experiments.length;
 
   return (
     <main>
       <section id="hero" aria-label="Introduction">
-        <Header />
+        <Header initialProfile={profile} />
       </section>
 
       <section id="projects" aria-label="Selected work" className="pb-16 pt-20 sm:pb-24 sm:pt-28">
@@ -68,7 +71,7 @@ export default function Home() {
             count={projectsCount}
             description="Production systems, booking tools, storefronts, and web platforms shipped for real teams and communities."
           />
-          <Project />
+          <Project initialProjects={projects} />
         </div>
       </section>
 
@@ -94,7 +97,7 @@ export default function Home() {
             mutedTitle="The journey so far."
             description="Working across multi-tenant products, client delivery, and practical web operations."
           />
-          <Experience />
+          <Experience initialProfile={profile} />
         </div>
       </section>
 
@@ -108,7 +111,7 @@ export default function Home() {
             count={experimentsCount}
             description="Smaller builds exploring machine learning, desktop utilities, and new web ideas."
           />
-          <Experiment />
+          <Experiment initialItems={experiments} />
         </div>
       </section>
 

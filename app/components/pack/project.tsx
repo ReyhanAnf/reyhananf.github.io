@@ -1,4 +1,7 @@
-import { getPortfolioProjects } from "@/lib/content";
+"use client";
+
+import type { PortfolioProject } from "@/lib/cms-shared";
+import { useLivePortfolio } from "@/lib/use-live-cms";
 import Image from "next/image";
 import { ArrowUpRight } from "lucide-react";
 import { cn } from "@/lib/utils";
@@ -12,8 +15,10 @@ function getHostname(url: string) {
   }
 }
 
-export default function Project() {
-  const projects = getPortfolioProjects();
+export default function Project({ initialProjects = [] }: { initialProjects?: PortfolioProject[] }) {
+  const { live } = useLivePortfolio();
+  const projects =
+    Array.isArray(live?.projects) && live.projects.length > 0 ? live.projects : initialProjects;
   if (projects.length === 0) return null;
 
   const [featured, ...rest] = projects;

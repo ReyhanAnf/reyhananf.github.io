@@ -1,10 +1,14 @@
+"use client";
+
 import { ArrowDown, ArrowUpRight, Github, Linkedin } from "lucide-react";
-import { getSiteProfile } from "@/lib/content";
+import type { SiteProfile } from "@/lib/cms-shared";
+import { useLivePortfolio } from "@/lib/use-live-cms";
 
 const DEFAULT_STACK = ["Laravel", "Livewire", "Vue", "Blade", "Go"];
 
-export default function Header() {
-  const profile = getSiteProfile();
+export default function Header({ initialProfile }: { initialProfile?: SiteProfile | null }) {
+  const { live } = useLivePortfolio();
+  const profile = live?.profile && live.profile.full_name ? live.profile : initialProfile;
   const fullName = profile?.full_name || "Reyhan Andrea Firdaus";
   const nameParts = fullName.split(" ");
   const lastName = nameParts.length > 1 ? nameParts.pop() : "";

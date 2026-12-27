@@ -1,8 +1,12 @@
-import { EXPERIENCE } from "@/lib/vars";
-import { getSiteProfile } from "@/lib/content";
+"use client";
 
-export default function Experience() {
-  const profile = getSiteProfile();
+import { EXPERIENCE } from "@/lib/vars";
+import type { SiteProfile } from "@/lib/cms-shared";
+import { useLivePortfolio } from "@/lib/use-live-cms";
+
+export default function Experience({ initialProfile }: { initialProfile?: SiteProfile | null }) {
+  const { live } = useLivePortfolio();
+  const profile = live?.profile && live.profile.full_name ? live.profile : initialProfile;
   const list =
     profile?.experiences && profile.experiences.length > 0
       ? profile.experiences.map((item) => ({

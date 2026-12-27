@@ -3,7 +3,8 @@
 import { useMemo, useState } from "react";
 import Image from "next/image";
 import { ArrowUpRight, Bookmark } from "lucide-react";
-import type { DesignRefItem } from "@/lib/content";
+import type { DesignRefItem } from "@/lib/cms-shared";
+import { useLivePortfolio } from "@/lib/use-live-cms";
 import { cn } from "@/lib/utils";
 
 function getHost(url: string) {
@@ -14,7 +15,9 @@ function getHost(url: string) {
   }
 }
 
-export function ReferencesGallery({ refs }: { refs: DesignRefItem[] }) {
+export function ReferencesGallery({ refs: initialRefs }: { refs: DesignRefItem[] }) {
+  const { live } = useLivePortfolio();
+  const refs = Array.isArray(live?.design_refs) ? live.design_refs : initialRefs;
   const [selectedTag, setSelectedTag] = useState("all");
 
   const allTags = useMemo(() => {

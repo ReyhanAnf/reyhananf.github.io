@@ -3,17 +3,21 @@
 import { useMemo, useState } from "react";
 import Link from "next/link";
 import { ArrowUpRight, Download, Search, Terminal } from "lucide-react";
-import type { SkillItem, SkillPlatform } from "@/lib/content";
+import type { SkillItem, SkillPlatform } from "@/lib/cms-shared";
+import { useLiveSkills } from "@/lib/use-live-cms";
 import { CopyButton } from "./copy-button";
 import { cn } from "@/lib/utils";
 
 export function SkillsCatalog({
-  skills,
-  platforms,
+  skills: initialSkills,
+  platforms: initialPlatforms,
 }: {
   skills: SkillItem[];
   platforms: SkillPlatform[];
 }) {
+  const { live } = useLiveSkills();
+  const skills = Array.isArray(live?.skills) ? live.skills : initialSkills;
+  const platforms = Array.isArray(live?.platforms) ? live.platforms : initialPlatforms;
   const [selectedPlatform, setSelectedPlatform] = useState("all");
   const [query, setQuery] = useState("");
 

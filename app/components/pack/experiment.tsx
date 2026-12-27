@@ -1,9 +1,13 @@
-import { getPlaygroundItems } from "@/lib/content";
+"use client";
+
+import type { PortfolioProject } from "@/lib/cms-shared";
+import { useLivePortfolio } from "@/lib/use-live-cms";
 import Image from "next/image";
 import { ArrowUpRight, Code2 } from "lucide-react";
 
-export default function Experiment() {
-  const items = getPlaygroundItems();
+export default function Experiment({ initialItems = [] }: { initialItems?: PortfolioProject[] }) {
+  const { live } = useLivePortfolio();
+  const items = Array.isArray(live?.playground) ? live.playground : initialItems;
 
   return (
     <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">

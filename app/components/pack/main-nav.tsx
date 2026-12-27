@@ -12,6 +12,7 @@ const links = [
   { id: "stack", label: "Stack", href: "/#stack" },
   { id: "experience", label: "Experience", href: "/#experience" },
   { id: "experiments", label: "Playground", href: "/#experiments" },
+  { id: "blogs", label: "Writing", href: "/blogs", route: true },
   { id: "skills", label: "Skills", href: "/skills", route: true },
 ];
 

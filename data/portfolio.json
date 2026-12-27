@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-27T11:25:28.438Z",
+  "generated_at": "2026-12-27T11:39:50.268Z",
   "profile": {
     "full_name": "Reyhan Andrea Firdaus",
     "role_title": "Full Stack Web Developer",
@@ -252,6 +252,21 @@
       "updated_at": "2026-12-27T11:21:58.000Z"
     }
   ],
-  "articles": [],
+  "articles": [
+    {
+      "slug": "static-snapshot-portofolio-tetap-online",
+      "title": "Kenapa Saya Memilih Static Snapshot untuk Portofolio yang Tetap Online",
+      "excerpt": "Cara sederhana menjaga website portofolio tetap cepat dan bisa diakses kapan saja meskipun server CMS atau shared hosting sedang bermasalah.",
+      "cover_image": "/synced/images/d689c852291fc013.jpg",
+      "content_html": "<p>Ketika membangun website portofolio dengan CMS sendiri, satu kekhawatiran klasik biasanya muncul sejak awal: bagaimana jika suatu hari server CMS down, masa aktif hosting habis, atau database sedang maintenance? Kalau frontend langsung bergantung penuh ke API saat pengunjung membuka halaman, otomatis website ikut tumbang.</p>\n<p>Untuk menghindari risiko itu, saya menggunakan pendekatan yang cukup sederhana dan hemat biaya, yaitu <strong>build-time static snapshot</strong>. Frontend tetap berjalan sebagai static site di GitHub Pages, sedangkan CMS berbasis Node.js dan MySQL bekerja di belakang layar khusus untuk pengelolaan konten.</p>\n<blockquote>\"Website publik sebaiknya tetap tenang dan cepat untuk pembaca, terlepas dari apa yang sedang terjadi di server admin.\"</blockquote>\n<h2>Masalah pada Arsitektur Full Dynamic</h2>\n<p>Secara teori, mengambil data langsung dari API setiap kali halaman dibuka terlihat praktis karena perubahan konten langsung tampil tanpa menunggu proses build. Namun untuk kebutuhan seperti portofolio pribadi, blog teknis, atau registry skill, pendekatan ini membawa beberapa konsekuensi:</p>\n<ul>\n<li><strong>Ketergantungan uptime:</strong> jika hosting CMS lambat atau berhenti beroperasi, halaman utama ikut terdampak.</li>\n<li><strong>Beban server tambahan:</strong> trafik lonjakan dari artikel viral langsung memukul database yang sama dengan panel admin.</li>\n<li><strong>Keamanan lebih sempit:</strong> permukaan serangan bertambah karena frontend dan backend saling terhubung secara real-time di setiap kunjungan.</li>\n</ul>\n<h2>Bagaimana Static Snapshot Bekerja</h2>\n<p>Alurnya sebenarnya cukup lugas. Setiap kali saya menekan tombol publish di CMS (atau pada jadwal cron harian), GitHub Actions menjalankan skrip sinkronisasi singkat sebelum proses build Next.js dimulai:</p>\n<ol>\n<li>Skrip menarik data terbaru dari endpoint read-only <code>/api/v1/portfolio</code> dan <code>/api/v1/skills/registry.json</code>.</li>\n<li>Gambar cover dan file markdown disimpan sebagai salinan lokal di dalam folder <code>public/synced/</code>.</li>\n<li>Data terstruktur ditulis ke <code>data/portfolio.json</code> dan <code>data/skills.json</code>.</li>\n<li>Jika endpoint CMS gagal dihubungi atau timeout, proses build tidak dibatalkan. Sistem otomatis memakai snapshot terakhir yang valid.</li>\n</ol>\n<h3>Contoh Logika Fallback Sederhana</h3>\n<p>Berikut gambaran pola defensif di dalam skrip sinkronisasi agar kegagalan jaringan tidak pernah menghentikan deployment:</p>\n<pre><code>async function syncWithFallback(taskName, taskFn) {\n  try {\n    await taskFn();\n    console.log(`[sync] ${taskName} berhasil diperbarui.`);\n  } catch (error) {\n    console.warn(`[sync] ${taskName} dilewati, memakai snapshot terakhir:`, error.message);\n  }\n}</code></pre>\n<h2>Perbandingan Singkat Dua Pendekatan</h2>\n<table>\n<thead>\n<tr>\n<th>Aspek</th>\n<th>Fetch Langsung ke API</th>\n<th>Build-Time Static Snapshot</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>Kecepatan akses</td>\n<td>Bergantung pada latensi server &amp; DB</td>\n<td>Sangat cepat (file statis via CDN)</td>\n</tr>\n<tr>\n<td>Saat hosting CMS mati</td>\n<td>Website utama ikut error</td>\n<td>Tetap online memakai snapshot terakhir</td>\n</tr>\n<tr>\n<td>Waktu tayang perubahan</td>\n<td>Instan (detik)</td>\n<td>1 sampai 2 menit setelah trigger build</td>\n</tr>\n<tr>\n<td>Kebutuhan infrastruktur</td>\n<td>Harus selalu standby</td>\n<td>Ringan, aman untuk shared hosting</td>\n</tr>\n</tbody>\n</table>\n<h2>Kapan Pendekatan Ini Cocok Dipakai?</h2>\n<p>Static snapshot bukan solusi untuk semua jenis aplikasi. Kalau kamu membangun sistem transaksi, dashboard real-time, atau aplikasi multi-tenant yang datanya berubah setiap detik, arsitektur dinamis tetap menjadi pilihan yang tepat.</p>\n<p>Namun untuk portofolio, dokumentasi, catatan teknis, hingga halaman katalog skill, jeda build sekitar satu menit adalah kompromi yang sangat masuk akal dibandingkan keuntungan performa, keamanan, dan ketenangan pikiran.</p>\n<h2>Penutup</h2>\n<p>Pada akhirnya, arsitektur yang baik tidak selalu harus kompleks. Memisahkan tempat menulis konten dari tempat konten dibaca membuat sistem lebih tahan banting, lebih mudah dirawat, dan jauh lebih nyaman digunakan dalam jangka panjang.</p>",
+      "tags": [
+        "architecture",
+        "nextjs",
+        "web-dev",
+        "deployment"
+      ],
+      "published_at": "2026-12-27T11:31:52.000Z"
+    }
+  ],
   "design_refs": []
 }
