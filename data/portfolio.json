@@ -1,0 +1,257 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-12-27T11:25:28.438Z",
+  "profile": {
+    "full_name": "Reyhan Andrea Firdaus",
+    "role_title": "Full Stack Web Developer",
+    "headline": "Practical web apps.",
+    "headline_muted": "Built for everyday work.",
+    "bio": "Full stack web developer currently shipping Laravel projects with Livewire, Vue, and Blade. Actively exploring Go (HackerRank Go Basic) for backend tools.",
+    "location": "Indonesia",
+    "availability": "Open to interesting backend & full stack work",
+    "email": "andreafirdausr@gmail.com",
+    "github_url": "https://github.com/ReyhanAnf",
+    "linkedin_url": "https://www.linkedin.com/in/reyhan-andrea-firdaus/",
+    "resume_url": "/Reyhan%20Andrea%20Firdaus.pdf",
+    "working_with": [
+      "Laravel",
+      "Livewire",
+      "Vue.js",
+      "Blade",
+      "Tailwind CSS",
+      "MySQL",
+      "Go (learning)"
+    ],
+    "experiences": [
+      {
+        "company": "PT. Pandu Potensi Indonesia (Talents Mapping)",
+        "role": "Full Stack Web Developer",
+        "period": "Present",
+        "summary": "Building and maintaining multi-tenant assessment, verification, and operational web features using Laravel, Livewire, Vue, and Blade."
+      }
+    ],
+    "updated_at": "2026-12-27T10:51:25.000Z"
+  },
+  "projects": [
+    {
+      "slug": "talents-mapping",
+      "title": "Talents Mapping",
+      "description": "A multi-tenant platform for learning and talent development, with training modules, document verification, and analytics dashboards.",
+      "image": "/synced/images/60a2bf20b04502a5.png",
+      "gallery": [],
+      "link": "https://talentsmapping.id",
+      "source": "#",
+      "category": "fullstack",
+      "tech": [
+        "Laravel",
+        "Next.js",
+        "Tailwind CSS",
+        "MySQL"
+      ],
+      "featured": true,
+      "updated_at": "2026-12-27T11:21:57.000Z"
+    },
+    {
+      "slug": "kmo-publishing",
+      "title": "KMO Publishing",
+      "description": "An AI-assisted self-publishing platform for Indonesian authors, turning raw manuscripts into print-ready books with AI editing, cover generation, automated layout, and print-on-demand ordering.",
+      "image": "/synced/images/103436eef4ebe29f.jpg",
+      "gallery": [],
+      "link": "https://publish.kmoapp.id",
+      "source": "#",
+      "category": "fullstack",
+      "tech": [
+        "Laravel",
+        "Tailwind CSS",
+        "MySQL"
+      ],
+      "featured": false,
+      "updated_at": "2026-12-27T11:21:58.000Z"
+    },
+    {
+      "slug": "rima-craft",
+      "title": "Rima Craft",
+      "description": "An online storefront and financial information system (SIMKURING) for handcrafted Nusantara woven goods from Rajapolah, featuring catalog filtering, stock status, and workshop storytelling.",
+      "image": "/synced/images/7b2cf96309010e68.jpg",
+      "gallery": [],
+      "link": "https://rimacraft.com",
+      "source": "#",
+      "category": "fullstack",
+      "tech": [
+        "Laravel",
+        "Tailwind CSS",
+        "MySQL"
+      ],
+      "featured": false,
+      "updated_at": "2026-12-27T11:21:58.000Z"
+    },
+    {
+      "slug": "edutrack",
+      "title": "EduTrack",
+      "description": "A collaborative study platform with AI-powered quizzes, flashcards, and note summaries. Built to make learning together easier.",
+      "image": "/synced/images/fa3072de80119230.png",
+      "gallery": [],
+      "link": "https://edutrack.enjoydewata.com",
+      "source": "#",
+      "category": "fullstack",
+      "tech": [
+        "Laravel",
+        "React",
+        "Tailwind CSS",
+        "MySQL"
+      ],
+      "featured": false,
+      "updated_at": "2026-12-27T11:21:58.000Z"
+    },
+    {
+      "slug": "yasiin-id",
+      "title": "Yasiin.id Registration System",
+      "description": "An event registration system with QR check-in, WhatsApp notifications, and attendance analytics to keep events running smoothly.",
+      "image": "/synced/images/d2f886cc414ef543.png",
+      "gallery": [],
+      "link": "https://yasiin.id",
+      "source": "#",
+      "category": "fullstack",
+      "tech": [
+        "Laravel",
+        "JavaScript",
+        "Tailwind CSS"
+      ],
+      "featured": false,
+      "updated_at": "2026-12-27T11:21:58.000Z"
+    },
+    {
+      "slug": "eko-berseka",
+      "title": "Eko Berseka",
+      "description": "An integrated waste bank management system for inventory, customer transactions, cash flow, and reporting.",
+      "image": "/synced/images/3f42ede437114dbf.png",
+      "gallery": [],
+      "link": "https://ekoberseka.com",
+      "source": "#",
+      "category": "fullstack",
+      "tech": [
+        "Laravel",
+        "Vue.js",
+        "Tailwind CSS",
+        "MySQL"
+      ],
+      "featured": false,
+      "updated_at": "2026-12-27T11:21:58.000Z"
+    },
+    {
+      "slug": "desa-wisata-taraju",
+      "title": "Desa Wisata Taraju",
+      "description": "A tourism booking platform connecting tour packages, reservations, digital vouchers, and QR ticket scanning.",
+      "image": "/synced/images/6ed9e55c098103cb.png",
+      "gallery": [],
+      "link": "https://enjoydewata.com",
+      "source": "#",
+      "category": "fullstack",
+      "tech": [
+        "Laravel",
+        "Vue.js",
+        "Tailwind CSS",
+        "MySQL"
+      ],
+      "featured": false,
+      "updated_at": "2026-12-27T11:21:58.000Z"
+    }
+  ],
+  "playground": [
+    {
+      "slug": "muslim-goodness",
+      "title": "Muslim Goodness",
+      "description": "Web Application to collect goodness in every Muslim through digital platform",
+      "image": "/synced/images/aa01567ac7c62fb2.png",
+      "gallery": [],
+      "link": "https://muslim-goodness.vercel.app/",
+      "source": "https://github.com/ReyhanAnf/goodness",
+      "category": "fullstack",
+      "tech": [
+        "Next.js"
+      ],
+      "featured": false,
+      "updated_at": "2026-12-27T11:21:58.000Z"
+    },
+    {
+      "slug": "predict-news",
+      "title": "Predict News",
+      "description": "App For Predict Fake News Using News URL",
+      "image": "/synced/images/97a7c0ddd5802532.png",
+      "gallery": [],
+      "link": "#",
+      "source": "https://github.com/ReyhanAnf/sixtas-sortcut",
+      "category": "fullstack",
+      "tech": [
+        "Django",
+        "TensorFlow",
+        "Python"
+      ],
+      "featured": false,
+      "updated_at": "2026-12-27T11:21:58.000Z"
+    },
+    {
+      "slug": "undertable",
+      "title": "Undertable",
+      "description": "App For Social Student and Lesson Sharing",
+      "image": "/synced/images/2832fe790bc021a1.png",
+      "gallery": [],
+      "link": "#",
+      "source": "https://github.com/ReyhanAnf/undertable",
+      "category": "fullstack",
+      "tech": [
+        "Django",
+        "Next.js"
+      ],
+      "featured": false,
+      "updated_at": "2026-12-27T11:21:58.000Z"
+    },
+    {
+      "slug": "anion-kation-test",
+      "title": "Anion Kation Test",
+      "description": "A program to memorize the periodic table by guessing and knowing the answer from an element name. (Casual project for myself)",
+      "image": "/synced/images/273537d0982f6b81.png",
+      "gallery": [],
+      "link": "#",
+      "source": "https://github.com/ReyhanAnf/anionkationtest",
+      "category": "frontend",
+      "tech": [
+        "JavaScript"
+      ],
+      "featured": false,
+      "updated_at": "2026-12-27T11:21:58.000Z"
+    },
+    {
+      "slug": "cli-image-to-pdf",
+      "title": "CLI Image to PDF",
+      "description": "A command-line tool to convert images to PDF.",
+      "image": "/synced/images/9c1556d321e33da2.png",
+      "gallery": [],
+      "link": "#",
+      "source": "#",
+      "category": "CLI Tool",
+      "tech": [
+        "Python"
+      ],
+      "featured": false,
+      "updated_at": "2026-12-27T11:21:58.000Z"
+    },
+    {
+      "slug": "gui-remove-background",
+      "title": "GUI Remove Background",
+      "description": "A desktop application to remove background from images.",
+      "image": "/synced/images/6a74b4ccfabbee31.png",
+      "gallery": [],
+      "link": "#",
+      "source": "#",
+      "category": "Desktop App",
+      "tech": [
+        "Python"
+      ],
+      "featured": false,
+      "updated_at": "2026-12-27T11:21:58.000Z"
+    }
+  ],
+  "articles": [],
+  "design_refs": []
+}

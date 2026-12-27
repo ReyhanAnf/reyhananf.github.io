@@ -1,10 +1,22 @@
 import { EXPERIENCE } from "@/lib/vars";
+import { getSiteProfile } from "@/lib/content";
 
 export default function Experience() {
+  const profile = getSiteProfile();
+  const list =
+    profile?.experiences && profile.experiences.length > 0
+      ? profile.experiences.map((item) => ({
+          title: item.role,
+          company: item.company,
+          date: item.period,
+          description: item.summary,
+        }))
+      : EXPERIENCE;
+
   return (
     <div className="surface-card overflow-hidden">
       <div className="divide-y divide-border/80">
-        {EXPERIENCE.map((experience) => {
+        {list.map((experience) => {
           const isCurrent = experience.date.includes("Present");
           return (
             <article

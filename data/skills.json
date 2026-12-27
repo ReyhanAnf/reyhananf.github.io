@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-12-27T11:25:36.886Z",
+  "platforms": [
+    {
+      "slug": "antigravity",
+      "name": "Antigravity",
+      "install_hint": ".agents/skills/<slug>/"
+    },
+    {
+      "slug": "claude-code",
+      "name": "Claude Code",
+      "install_hint": ".claude/skills/<slug>/"
+    },
+    {
+      "slug": "cursor",
+      "name": "Cursor",
+      "install_hint": ".cursor/rules/"
+    },
+    {
+      "slug": "codex",
+      "name": "Codex",
+      "install_hint": ".codex/skills/<slug>/"
+    },
+    {
+      "slug": "opencode",
+      "name": "OpenCode",
+      "install_hint": ".opencode/skills/<slug>/"
+    },
+    {
+      "slug": "general",
+      "name": "General",
+      "install_hint": "skills/<slug>/"
+    }
+  ],
+  "skills": [
+    {
+      "slug": "ui-ux-pro-max",
+      "name": "UI/UX Pro Max",
+      "version": "2.11.0",
+      "category": "design",
+      "summary": "AI-powered design intelligence with 84 UI styles, 192 color palettes, 74 font pairings, 98 UX guidelines, and 25 chart types across 22 tech stacks.",
+      "platforms": [
+        "antigravity",
+        "claude-code",
+        "cursor",
+        "codex",
+        "opencode",
+        "general"
+      ],
+      "repo_url": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill",
+      "install_cmd": "npx ui-ux-pro-max-cli init --ai antigravity",
+      "skill_md_url": "https://cms.reyhananf.web.id/api/v1/skills/ui-ux-pro-max/skill.md",
+      "download_url": "https://cms.reyhananf.web.id/api/v1/skills/ui-ux-pro-max/download",
+      "fallback_url": "https://reyhananf.web.id/synced/skills/ui-ux-pro-max/SKILL.md",
+      "checksum_sha256": "2fbd87ef5ba46b2cd8d0c65d0200a96820112f4b6c8102ed1fd6803f08120ac9",
+      "download_count": 0,
+      "updated_at": "2026-12-27T11:21:58.000Z"
+    }
+  ]
+}

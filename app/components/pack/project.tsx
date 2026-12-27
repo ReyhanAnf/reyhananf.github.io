@@ -1,4 +1,4 @@
-import { PROJECT } from "@/lib/vars";
+import { getPortfolioProjects } from "@/lib/content";
 import Image from "next/image";
 import { ArrowUpRight } from "lucide-react";
 import { cn } from "@/lib/utils";
@@ -13,7 +13,10 @@ function getHostname(url: string) {
 }
 
 export default function Project() {
-  const [featured, ...rest] = PROJECT;
+  const projects = getPortfolioProjects();
+  if (projects.length === 0) return null;
+
+  const [featured, ...rest] = projects;
   const featuredHost = getHostname(featured.link) ?? "Featured";
 
   return (
@@ -28,13 +31,15 @@ export default function Project() {
         >
           <div className="relative flex min-w-0 items-center bg-secondary/55 p-4 sm:p-6 lg:p-8">
             <div className="relative aspect-[16/9] w-full overflow-hidden rounded-2xl border border-border/80 bg-card md:aspect-[16/10]">
-              <Image
-                src={featured.image}
-                alt={`${featured.title} application preview`}
-                fill
-                sizes="(max-width: 767px) 100vw, 640px"
-                className="object-cover object-top transition-transform duration-500 ease-out group-hover:scale-[1.02]"
-              />
+              {featured.image && (
+                <Image
+                  src={featured.image}
+                  alt={`${featured.title} application preview`}
+                  fill
+                  sizes="(max-width: 767px) 100vw, 640px"
+                  className="object-cover object-top transition-transform duration-500 ease-out group-hover:scale-[1.02]"
+                />
+              )}
             </div>
           </div>
 
@@ -55,12 +60,12 @@ export default function Project() {
               </p>
 
               <ul aria-label="Technologies" className="mt-6 flex flex-wrap gap-2">
-                {featured.tech.map((tech) => (
+                {featured.tech.map((techName) => (
                   <li
-                    key={tech.name}
+                    key={techName}
                     className="rounded-full border border-border/80 bg-background px-3 py-1 text-[11px] font-medium text-muted-foreground"
                   >
-                    {tech.name}
+                    {techName}
                   </li>
                 ))}
               </ul>
@@ -86,7 +91,7 @@ export default function Project() {
           const staggered = !isOrphanLast && idx % 2 === 1;
           return (
             <article
-              key={project.title}
+              key={project.slug || project.title}
               className={cn(
                 "group min-w-0",
                 staggered && "md:mt-10",
@@ -104,13 +109,15 @@ export default function Project() {
                 )}
               >
                 <div className="relative aspect-[16/9] w-full overflow-hidden rounded-[20px] border border-border/70 bg-secondary/50">
-                  <Image
-                    src={project.image}
-                    alt={`${project.title} application preview`}
-                    fill
-                    sizes={isOrphanLast ? "(max-width: 767px) 100vw, 580px" : "(max-width: 767px) 100vw, 540px"}
-                    className="object-cover object-top transition-transform duration-500 ease-out group-hover:scale-[1.02]"
-                  />
+                  {project.image && (
+                    <Image
+                      src={project.image}
+                      alt={`${project.title} application preview`}
+                      fill
+                      sizes={isOrphanLast ? "(max-width: 767px) 100vw, 580px" : "(max-width: 767px) 100vw, 540px"}
+                      className="object-cover object-top transition-transform duration-500 ease-out group-hover:scale-[1.02]"
+                    />
+                  )}
                 </div>
 
                 <div className={cn("flex flex-grow flex-col justify-between px-2 pb-2 pt-5", isOrphanLast && "md:p-2")}>
@@ -134,12 +141,12 @@ export default function Project() {
                   </div>
 
                   <ul aria-label="Technologies" className="mt-5 flex flex-wrap gap-1.5">
-                    {project.tech.map((tech) => (
+                    {project.tech.map((techName) => (
                       <li
-                        key={tech.name}
+                        key={techName}
                         className="rounded-full border border-border/80 bg-background px-2.5 py-1 text-[11px] font-medium text-muted-foreground"
                       >
-                        {tech.name}
+                        {techName}
                       </li>
                     ))}
                   </ul>

@@ -4,7 +4,7 @@ import Experience from "./components/pack/experience";
 import Header from "./components/pack/header";
 import Project from "./components/pack/project";
 import Experiment from "./components/pack/experiment";
-import { PROJECT, EXPERIMENT } from "@/lib/vars";
+import { getPortfolioProjects, getPlaygroundItems } from "@/lib/content";
 
 function SectionHeading({
   number,
@@ -49,6 +49,9 @@ function SectionHeading({
 }
 
 export default function Home() {
+  const projectsCount = getPortfolioProjects().length;
+  const experimentsCount = getPlaygroundItems().length;
+
   return (
     <main>
       <section id="hero" aria-label="Introduction">
@@ -62,7 +65,7 @@ export default function Home() {
             eyebrow="Work"
             title="Selected work."
             mutedTitle="Built for real use."
-            count={PROJECT.length}
+            count={projectsCount}
             description="Production systems, booking tools, storefronts, and web platforms shipped for real teams and communities."
           />
           <Project />
@@ -102,7 +105,7 @@ export default function Home() {
             eyebrow="Playground"
             title="Experiments."
             mutedTitle="Side projects & tools."
-            count={EXPERIMENT.length}
+            count={experimentsCount}
             description="Smaller builds exploring machine learning, desktop utilities, and new web ideas."
           />
           <Experiment />

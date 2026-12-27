@@ -14,6 +14,20 @@ export default function Credit() {
 
           <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
             <a
+              href="/skills"
+              className="inline-flex min-h-9 items-center gap-1 whitespace-nowrap font-medium transition-colors hover:text-foreground"
+            >
+              <span>Skills</span>
+              <ArrowUpRight size={13} aria-hidden="true" />
+            </a>
+            <a
+              href="/references"
+              className="inline-flex min-h-9 items-center gap-1 whitespace-nowrap font-medium transition-colors hover:text-foreground"
+            >
+              <span>References</span>
+              <ArrowUpRight size={13} aria-hidden="true" />
+            </a>
+            <a
               href="/blogs"
               className="inline-flex min-h-9 items-center gap-1 whitespace-nowrap font-medium transition-colors hover:text-foreground"
             >

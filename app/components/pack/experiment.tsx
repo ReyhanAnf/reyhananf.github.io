@@ -1,25 +1,29 @@
-import { EXPERIMENT } from "@/lib/vars";
+import { getPlaygroundItems } from "@/lib/content";
 import Image from "next/image";
 import { ArrowUpRight, Code2 } from "lucide-react";
 
 export default function Experiment() {
+  const items = getPlaygroundItems();
+
   return (
     <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-      {EXPERIMENT.map((experiment, index) => {
-        const demo = experiment.link !== "#";
-        const source = experiment.source !== "#";
+      {items.map((experiment, index) => {
+        const demo = Boolean(experiment.link && experiment.link !== "#");
+        const source = Boolean(experiment.source && experiment.source !== "#");
         const destination = demo ? experiment.link : source ? experiment.source : undefined;
         const number = String(index + 1).padStart(2, "0");
 
         const media = (
           <div className="relative aspect-[16/10] w-full overflow-hidden rounded-[20px] border border-border/70 bg-secondary/50">
-            <Image
-              src={experiment.image}
-              alt={`${experiment.title} preview`}
-              fill
-              sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 360px"
-              className="object-cover object-top transition-transform duration-500 ease-out group-hover:scale-[1.025]"
-            />
+            {experiment.image && (
+              <Image
+                src={experiment.image}
+                alt={`${experiment.title} preview`}
+                fill
+                sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 360px"
+                className="object-cover object-top transition-transform duration-500 ease-out group-hover:scale-[1.025]"
+              />
+            )}
             {destination && (
               <span className="absolute bottom-3 right-3 flex h-9 w-9 items-center justify-center rounded-full bg-foreground text-background transition-[background-color,color] duration-200 group-hover:bg-primary group-hover:text-primary-foreground">
                 <ArrowUpRight size={15} aria-hidden="true" />
@@ -30,7 +34,7 @@ export default function Experiment() {
 
         return (
           <article
-            key={experiment.title}
+            key={experiment.slug || experiment.title}
             className="surface-card surface-card-interactive group flex min-w-0 flex-col p-4"
           >
             {destination ? (
@@ -88,12 +92,12 @@ export default function Experiment() {
               </p>
 
               <div className="mt-5 flex flex-wrap items-center gap-1.5">
-                {experiment.tech.map((tech) => (
+                {experiment.tech.map((techName) => (
                   <span
-                    key={tech.name}
+                    key={techName}
                     className="rounded-full border border-border/80 bg-background px-2.5 py-0.5 text-[11px] font-medium text-muted-foreground"
                   >
-                    {tech.name}
+                    {techName}
                   </span>
                 ))}
                 {!destination && (

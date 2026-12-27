@@ -9,7 +9,11 @@ on:
   push:
     branches: ["master"]
 
-  # Allows you to run this workflow manually from the Actions tab
+  # Daily snapshot refresh from CMS (gracefully falls back to committed snapshot if offline)
+  schedule:
+    - cron: "0 20 * * *"
+
+  # Allows manual runs and Publish button trigger from reyhananf-cms
   workflow_dispatch:
 
 # Sets permissions of the GITHUB_TOKEN to allow deployment to GitHub Pages
@@ -73,6 +77,10 @@ jobs:
             ${{ runner.os }}-nextjs-${{ hashFiles('**/package-lock.json', '**/yarn.lock') }}-
       - name: Install dependencies
         run: ${{ steps.detect-package-manager.outputs.manager }} ${{ steps.detect-package-manager.outputs.command }}
+      - name: Sync CMS snapshot (with offline fallback)
+        env:
+          CMS_API_URL: ${{ vars.CMS_API_URL || 'https://cms.reyhananf.web.id' }}
+        run: node scripts/sync-cms.mjs
       - name: Build with Next.js
         run: ${{ steps.detect-package-manager.outputs.runner }} next build
       - name: Upload artifact

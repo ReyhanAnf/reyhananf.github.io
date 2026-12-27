@@ -8,10 +8,11 @@ import { ArrowUpRight, Menu, X } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 const links = [
-  { id: "projects", label: "Work" },
-  { id: "stack", label: "Stack" },
-  { id: "experience", label: "Experience" },
-  { id: "experiments", label: "Playground" },
+  { id: "projects", label: "Work", href: "/#projects" },
+  { id: "stack", label: "Stack", href: "/#stack" },
+  { id: "experience", label: "Experience", href: "/#experience" },
+  { id: "experiments", label: "Playground", href: "/#experiments" },
+  { id: "skills", label: "Skills", href: "/skills", route: true },
 ];
 
 export function MainNav() {
@@ -31,7 +32,7 @@ export function MainNav() {
         setActive("contact");
         return;
       }
-      const current = links.filter(({ id }) => {
+      const current = links.filter((l) => !l.route).filter(({ id }) => {
         const section = document.getElementById(id);
         return section && section.getBoundingClientRect().top <= 120;
       }).at(-1);
@@ -95,21 +96,24 @@ export function MainNav() {
         </Link>
 
         <nav aria-label="Main navigation" className="hidden items-center gap-1 md:flex">
-          {links.map(({ id, label }) => (
-            <Link
-              key={id}
-              href={href(id)}
-              aria-current={active === id ? "location" : undefined}
-              className={cn(
-                "inline-flex min-h-9 items-center whitespace-nowrap rounded-full px-3.5 text-[13px] font-medium leading-none transition-[background-color,color] duration-150",
-                active === id
-                  ? "bg-secondary text-foreground"
-                  : "text-muted-foreground hover:bg-secondary/60 hover:text-foreground"
-              )}
-            >
-              {label}
-            </Link>
-          ))}
+          {links.map((item) => {
+            const isActive = item.route ? pathname.startsWith(item.href) : active === item.id;
+            return (
+              <Link
+                key={item.id}
+                href={item.route ? item.href : href(item.id)}
+                aria-current={isActive ? (item.route ? "page" : "location") : undefined}
+                className={cn(
+                  "inline-flex min-h-9 items-center whitespace-nowrap rounded-full px-3.5 text-[13px] font-medium leading-none transition-[background-color,color] duration-150",
+                  isActive
+                    ? "bg-secondary text-foreground"
+                    : "text-muted-foreground hover:bg-secondary/60 hover:text-foreground"
+                )}
+              >
+                {item.label}
+              </Link>
+            );
+          })}
         </nav>
 
         <div className="flex shrink-0 items-center gap-1.5">
@@ -145,21 +149,24 @@ export function MainNav() {
         }}
       >
         <div className="flex flex-col gap-0.5">
-          {links.map(({ id, label }, index) => (
-            <Link
-              key={id}
-              href={href(id)}
-              onClick={() => setOpen(false)}
-              aria-current={active === id ? "location" : undefined}
-              className={cn(
-                "flex min-h-12 items-center justify-between whitespace-nowrap rounded-2xl px-4 text-sm font-medium transition-colors hover:bg-secondary",
-                active === id ? "bg-secondary text-foreground" : "text-muted-foreground"
-              )}
-            >
-              <span>{label}</span>
-              <span className="font-mono text-[11px] text-muted-foreground">0{index + 1}</span>
-            </Link>
-          ))}
+          {links.map((item, index) => {
+            const isActive = item.route ? pathname.startsWith(item.href) : active === item.id;
+            return (
+              <Link
+                key={item.id}
+                href={item.route ? item.href : href(item.id)}
+                onClick={() => setOpen(false)}
+                aria-current={isActive ? (item.route ? "page" : "location") : undefined}
+                className={cn(
+                  "flex min-h-12 items-center justify-between whitespace-nowrap rounded-2xl px-4 text-sm font-medium transition-colors hover:bg-secondary",
+                  isActive ? "bg-secondary text-foreground" : "text-muted-foreground"
+                )}
+              >
+                <span>{item.label}</span>
+                <span className="font-mono text-[11px] text-muted-foreground">0{index + 1}</span>
+              </Link>
+            );
+          })}
           <a
             href={href("contact")}
             onClick={() => setOpen(false)}
